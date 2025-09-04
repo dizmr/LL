@@ -56,13 +56,16 @@
   font-family: 'Pacifico', cursive;
   font-weight: 400;
   font-size: clamp(48px, 8vw, 120px);
-  line-height: 1.05;
+  line-height: 1.2;
   letter-spacing: 1px;
   background: linear-gradient(180deg, var(--accent), var(--accent-strong));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   text-shadow: none;
+  display: inline-block;
+  padding-bottom: 6px;
+  overflow: visible;
   transform: translateY(10px) scale(.98);
   opacity: 0;
   animation: rise-in .9s cubic-bezier(.2,.8,.2,1) .2s forwards;
