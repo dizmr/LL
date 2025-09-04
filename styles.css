@@ -85,7 +85,7 @@
   white-space: nowrap;
 }
 
-.greeting .char { display: inline-block; opacity: 0; transform: translateY(42px) scale(.98) rotate(-2deg); filter: blur(5px); animation: char-in .85s cubic-bezier(.22,1,.36,1) forwards; }
+.greeting .char { display: inline-block; opacity: 0; transform: translateY(42px) scale(.98) rotate(-2deg); filter: none; animation: char-in .85s cubic-bezier(.22,1,.36,1) forwards; }
 .greeting .space { width: .6ch; }
 
 /* Staggered delays */
@@ -119,8 +119,8 @@
 }
 
 @keyframes char-in {
-  0%   { transform: translateY(42px) scale(.98) rotate(-2deg); opacity: 0; filter: blur(5px); }
-  60%  { transform: translateY(-8px) scale(1.02) rotate(0deg);   opacity: 1; filter: blur(0); }
+  0%   { transform: translateY(42px) scale(.98) rotate(-2deg); opacity: 0; }
+  60%  { transform: translateY(-8px) scale(1.02) rotate(0deg);   opacity: 1; }
   100% { transform: translateY(0)    scale(1)    rotate(0deg);   opacity: 1; }
 }
 
