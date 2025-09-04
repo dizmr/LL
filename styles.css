@@ -136,14 +136,30 @@
   font-size: clamp(22px, 5vw, 48px);
   letter-spacing: .3px;
   color: transparent;
-  background: linear-gradient(90deg, #ffffff 0%, #e9edf3 18%, #c9d0da 36%, #ffffff 54%, #c0c8d3 72%, #fefefe 100%);
-  background-size: 300% auto;
+  background: linear-gradient(90deg, #ffffff 0%, #eef1f6 16%, #cbd3df 32%, #ffffff 48%, #c3ccd8 64%, #fefefe 80%);
+  background-size: 320% auto;
   -webkit-background-clip: text;
   background-clip: text;
-  text-shadow: 0 1px 0 #fff, 0 1px 10px rgba(160,170,185,.18);
+  text-shadow: 0 1px 0 #fff, 0 2px 14px rgba(160,170,185,.22);
   opacity: 0;
-  clip-path: inset(0 100% 0 0);
-  animation: wipe-reveal .9s ease-out .2s forwards, shimmer 4.5s linear 1.1s infinite;
+  position: relative;
+  will-change: transform, opacity;
+  animation: silver-pop .95s cubic-bezier(.18,.9,.2,1.08) .15s forwards, shimmer 4.2s linear 1.3s infinite;
+}
+
+.silver-note::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,.95) 50%, transparent 65%);
+  transform: translateX(-120%) skewX(-18deg);
+  animation: glint 1.2s ease-out .5s forwards;
+}
+
+.silver-note::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0) 60%);
+  box-shadow:  -140px -8px 0 0 rgba(255,255,255,.9), -90px 12px 0 0 rgba(255,255,255,.8), -30px -6px 0 0 rgba(255,255,255,.75), 30px 8px 0 0 rgba(255,255,255,.85), 90px -12px 0 0 rgba(255,255,255,.8), 140px 6px 0 0 rgba(255,255,255,.9);
+  opacity: 0;
+  animation: spark 900ms ease-out .35s forwards;
 }
 
 @keyframes wipe-reveal {
@@ -154,6 +170,20 @@
 @keyframes shimmer {
   from { background-position: 200% 0; }
   to   { background-position: -200% 0; }
+}
+
+@keyframes silver-pop {
+  0%   { transform: translateY(42px) scale(.9) rotateX(22deg); opacity: 0; }
+  60%  { transform: translateY(-6px) scale(1.04) rotateX(0deg); opacity: 1; }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes glint {
+  to { transform: translateX(120%) skewX(-18deg); }
+}
+@keyframes spark {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(.6); }
+  40%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%,-85%) scale(1); }
 }
 
 /* Subtle shimmer on hover/tap */
