@@ -62,7 +62,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  text-shadow: 0 2px 12px rgba(255, 110, 164, .25), 0 6px 22px rgba(255,110,164,.25);
+  text-shadow: 0 2px 10px rgba(255, 110, 164, .18);
   transform: translateY(10px) scale(.98);
   opacity: 0;
   animation: rise-in .9s cubic-bezier(.2,.8,.2,1) .2s forwards;
