@@ -45,6 +45,7 @@
   position: relative;
   text-align: center;
   padding: 24px;
+  z-index: 1;
 }
 
 .name-heading {
@@ -94,3 +95,51 @@
 @media (max-width: 480px) {
   .hero { padding: 16px; }
 }
+
+/* Floating decorative shapes with safe center zone */
+.floating-shapes {
+  position: fixed; inset: -10vh -10vw; pointer-events: none; z-index: 0;
+  -webkit-mask-image: radial-gradient(circle at 50% 55%, transparent 0 22vmax, black 23vmax);
+          mask-image: radial-gradient(circle at 50% 55%, transparent 0 22vmax, black 23vmax);
+}
+
+.shape {
+  position: absolute; left: var(--l, 50%); bottom: -12vh;
+  width: var(--sz, 16px); height: var(--sz, 16px);
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.85), rgba(255,255,255,0) 55%), var(--c, #ffc2dd);
+  border-radius: var(--radius, 999px);
+  opacity: .85;
+  filter: drop-shadow(0 6px 10px rgba(255, 110, 164, .15));
+  animation: rise var(--dur, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+.shape i { position: absolute; inset: 0; border-radius: inherit; animation: sway var(--sway, 6s) ease-in-out infinite alternate; }
+
+@keyframes rise {
+  0%   { transform: translateY(0);   opacity: 0; }
+  10%  { opacity: .9; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+@keyframes sway {
+  from { transform: translateX(calc(var(--sw, 0px) * -1)) rotate(var(--rot, 0deg)); }
+  to   { transform: translateX(var(--sw, 0px)) rotate(var(--rot, 0deg)); }
+}
+
+/* Instances with varied positions, sizes and timing */
+.s1  { --l: 8%;  --sz: 16px; --c:#ffd6e7; --dur: 16s; --sw: 18px; --sway: 7s;  --delay:-2s; }
+.s2  { --l: 16%; --sz: 22px; --c:#ffe3ef; --dur: 22s; --sw: 26px; --sway: 9s;  --delay:-6s; }
+.s3  { --l: 24%; --sz: 12px; --c:#ffc2dd; --dur: 14s; --sw: 14px; --sway: 6s;  --delay:-9s; }
+.s4  { --l: 32%; --sz: 26px; --c:#ffd6e7; --dur: 26s; --sw: 20px; --sway: 8s;  --delay:-3s; }
+.s5  { --l: 40%; --sz: 18px; --c:#ffe3ef; --dur: 18s; --sw: 22px; --sway: 10s; --delay:-12s; }
+.s6  { --l: 48%; --sz: 14px; --c:#ffc2dd; --dur: 17s; --sw: 16px; --sway: 6.5s; --delay:-4s; }
+.s7  { --l: 56%; --sz: 20px; --c:#ffd6e7; --dur: 23s; --sw: 28px; --sway: 8.5s; --delay:-8s; }
+.s8  { --l: 64%; --sz: 12px; --c:#ffe3ef; --dur: 15s; --sw: 14px; --sway: 5.5s; --delay:-1s; }
+.s9  { --l: 72%; --sz: 24px; --c:#ffc2dd; --dur: 25s; --sw: 24px; --sway: 9.5s; --delay:-7s; }
+.s10 { --l: 80%; --sz: 16px; --c:#ffd6e7; --dur: 19s; --sw: 18px; --sway: 7.5s; --delay:-11s; }
+.s11 { --l: 12%; --sz: 10px; --c:#ffe3ef; --dur: 13s; --sw: 12px; --sway: 6s;  --delay:-5s; }
+.s12 { --l: 28%; --sz: 14px; --c:#ffc2dd; --dur: 17s; --sw: 18px; --sway: 7s;  --delay:-13s; }
+.s13 { --l: 52%; --sz: 26px; --c:#ffe3ef; --dur: 24s; --sw: 24px; --sway: 9s;  --delay:-10s; }
+.s14 { --l: 68%; --sz: 10px; --c:#ffd6e7; --dur: 12s; --sw: 12px; --sway: 5s;  --delay:-14s; }
+.s15 { --l: 86%; --sz: 18px; --c:#ffc2dd; --dur: 20s; --sw: 20px; --sway: 8s;  --delay:-15s; }
+.s16 { --l: 94%; --sz: 14px; --c:#ffe3ef; --dur: 16s; --sw: 16px; --sway: 6.5s; --delay:-16s; }
