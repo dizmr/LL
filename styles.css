@@ -77,9 +77,9 @@
   font-size: clamp(28px, 5vw, 56px);
   color: rgba(59, 42, 47, .9);
   letter-spacing: .3px;
-  transform: translateY(28px);
+  transform: translateY(48px);
   opacity: 0;
-  animation: lift-in 1s cubic-bezier(.2,.8,.2,1) .8s forwards;
+  animation: lift-in 1.15s cubic-bezier(.22,1,.36,1) .5s forwards, float-loop 7s ease-in-out 1.8s infinite alternate;
 }
 
 @keyframes rise-in {
@@ -93,8 +93,14 @@
 }
 
 @keyframes lift-in {
-  0% { transform: translateY(28px); opacity: 0; filter: blur(3px); }
-  100% { transform: translateY(0); opacity: 1; filter: blur(0); }
+  0% { transform: translateY(48px); opacity: 0; filter: blur(3px); }
+  60% { transform: translateY(-4px); opacity: 1; filter: blur(0); }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes float-loop {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-6px); }
 }
 
 /* Subtle shimmer on hover/tap */
